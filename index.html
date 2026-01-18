@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>Minecraft2</title>
+  <style>
+    html,body { height:100%; margin:0; background:#87ceeb; font-family:Arial,Helvetica,sans-serif; -webkit-user-select:none; -ms-user-select:none; user-select:none; overflow:hidden }
+    #container { width:100%; height:100%; position:relative }
+    canvas { display:block }
+    #hud { position:absolute; left:0; right:0; top:0; pointer-events:none }
+    #crosshair { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:20px; height:20px; pointer-events:none; mix-blend-mode:normal }
+    #crosshair:before,#crosshair:after { content:''; position:absolute; left:50%; top:50%; width:2px; height:14px; background:rgba(0,0,0,0.6); transform-origin:center; }
+    #crosshair:before { transform:translate(-50%,-50%) rotate(0deg) }
+    #crosshair:after { transform:translate(-50%,-50%) rotate(90deg) }
+    #inventory { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); display:flex; gap:6px; pointer-events:auto }
+    .slot { width:48px; height:48px; background:rgba(255,255,255,0.06); border:1px solid rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-size:12px; box-sizing:border-box }
+    .slot.selected { outline:2px solid #ffd54f }
+    #touch-controls { position:absolute; left:12px; bottom:12px; pointer-events:auto; touch-action:none }
+    #joy { width:120px; height:120px; background:rgba(0,0,0,0.15); border-radius:50%; position:relative }
+    #stick { width:56px; height:56px; background:rgba(255,255,255,0.12); border-radius:50%; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
+    #action-buttons { position:absolute; right:12px; bottom:12px; display:flex; flex-direction:column; gap:10px; pointer-events:auto }
+    .btn { width:64px; height:64px; background:rgba(255,255,255,0.08); border-radius:12px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; user-select:none }
+    #gui-top { position:absolute; left:12px; top:12px; color:#000; pointer-events:none }
+    #save-msg { position:absolute; right:12px; top:12px; color:#000; pointer-events:none; opacity:0.6 }
+    @media (pointer:fine) {
+      #touch-controls, #action-buttons { display:none }
+    }
+  </style>
+</head>
+<body>
+  <div id="container"></div>
+  <div id=hud>
+    <div id=crosshair></div>
+    <div id=inventory></div>
+    <div id=touch-controls>
+      <div id=joy><div id=stick></div></div>
+    </div>
+    <div id=action-buttons>
+      <div id=btn-jump class="btn">J</div>
+      <div id=btn-break class="btn">B</div>
+      <div id=btn-place class="btn">P</div>
+    </div>
+    <div id=gui-top></div>
+    <div id=save-msg></div>
+  </div>
+  <script src="https://unpkg.com/three@0.156.1/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.156.1/examples/js/controls/PointerLockControls.js"></script>
+  <script src="chunk.js"></script>
+  <script src="world.js"></script>
+  <script src="player.js"></script>
+  <script src="inventory.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
